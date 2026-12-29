@@ -114,6 +114,12 @@ const daymarkStack: StackGroup[] = [
   { label: 'Tooling', items: ['Playwright', 'Docker Compose', 'GitHub Actions'] },
 ];
 
+const tingdongStack: StackGroup[] = [
+  { label: 'Android', items: ['Kotlin', 'Jetpack Compose', 'MediaProjection'] },
+  { label: 'On the phone', items: ['sherpa-onnx', 'ONNX Runtime', 'ML Kit'] },
+  { label: 'Tooling', items: ['Python', 'Robolectric', 'GitHub Actions'] },
+];
+
 const tagwiseStack: StackGroup[] = [
   { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'MapLibre'] },
   { label: 'Backend', items: ['Rust', 'Axum', 'nginx gateway'] },
@@ -122,7 +128,7 @@ const tagwiseStack: StackGroup[] = [
   { label: 'Tooling', items: ['Docker', 'Fumadocs', 'GitHub Actions'] },
 ];
 
-// Order is the order they are shown in: Tagwise, Tandem, Opaline, then Daymark; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
+// Order is the order they are shown in: Tagwise, Tandem, Opaline, Daymark, then Tingdong; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
 //
 // Adding a project is a data change: add an entry here and the Finder, Quick Look, Spotlight and the
 // Terminal all pick it up. Leave out `repository` while a repository is private and `shots` until there
@@ -237,6 +243,34 @@ export const projects: Project[] = [
       { file: 'people', alt: 'Four people as coloured cards, with what each is doing and the hours planned', caption: 'Who is on what, and where the week goes (sample data)', w: 1440, h: 1080 },
       { file: 'night', alt: 'The Today screen in dark mode', caption: 'The same day in dark mode (sample data)', w: 1440, h: 1080 },
       { file: 'phone', alt: 'Three phones showing Today, Projects and the calendar', caption: 'The same app on a phone (sample data)', w: 1440, h: 1080 },
+    ],
+  },
+  {
+    slug: 'tingdong',
+    name: 'Tingdong 听懂',
+    filename: 'Tingdong.app',
+    kind: 'Android language-learning overlay',
+    kicker: 'Live Chinese, pinyin and English over any video',
+    summary:
+      'An Android app that listens to the video you are watching and floats what is being said on top of it: Chinese as it is spoken, then its pinyin and English.',
+    story:
+      'I am learning Chinese, and I want to get used to how people really speak in short videos. Stopping to look up a word means leaving the video, so Tingdong puts the words on top of it. Tap one for its meaning, hide the English to test yourself, and save what you want to learn. The name, 听懂, means to understand what you hear.',
+    evidence:
+      'A foreground service captures the sound of other apps and passes it to a streaming speech model that runs on the phone, so what you watch is never uploaded. A dictionary of 110,000 words splits the Chinese by how common each word is in speech, and sentences are cut without waiting for a pause. When an app refuses to be heard, the box notices and offers the microphone. The whole path from sound to English has run on an Android 16 emulator; testing on a real phone, and with Douyin and RedNote, comes next. Screenshots use made-up lines over a drawn video.',
+    status: 'In development',
+    stack: stackOf(tingdongStack),
+    stackGroups: tingdongStack,
+    tags: ['mobile'],
+    repository: 'https://github.com/MooketsiMagwaza/tingdong',
+    featured: true,
+    frame: 'bare',
+    theme: { from: '#16302a', to: '#1f4436', glow: '#f05a1a' },
+    mark: '听',
+    shots: [
+      { file: 'cover', alt: 'Tingdong on a phone: a floating box with Chinese, pinyin and English over a drawn video of a noodle stall', caption: 'What is being said, on top of the video (made-up lines)', w: 1440, h: 1080 },
+      { file: 'word', alt: 'The floating box up close, with the word 辣椒 tapped and its meaning, hot pepper, below', caption: 'Tap a word to look it up (made-up lines)', w: 1440, h: 1080 },
+      { file: 'screens', alt: 'Three phones: with pinyin and English, with only the Chinese, and with the box shrunk to a dot', caption: 'Hide what you already know (made-up lines)', w: 1440, h: 1080 },
+      { file: 'saved', alt: 'Tingdong’s main screen with three saved words', caption: 'Saved words, ready to send to another app (sample words)', w: 1440, h: 1080 },
     ],
   },
 ];
