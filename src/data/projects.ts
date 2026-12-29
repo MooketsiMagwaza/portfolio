@@ -115,7 +115,8 @@ const daymarkStack: StackGroup[] = [
 ];
 
 const tingdongStack: StackGroup[] = [
-  { label: 'Android', items: ['Kotlin', 'Jetpack Compose', 'MediaProjection'] },
+  { label: 'Course', items: ['React', 'TypeScript', 'Vite', 'FSRS'] },
+  { label: 'Captions', items: ['Kotlin', 'Jetpack Compose', 'MediaProjection'] },
   { label: 'On the phone', items: ['sherpa-onnx', 'ONNX Runtime', 'ML Kit'] },
   { label: 'Tooling', items: ['Python', 'Robolectric', 'GitHub Actions'] },
 ];
@@ -249,18 +250,18 @@ export const projects: Project[] = [
     slug: 'tingdong',
     name: 'Tingdong 听懂',
     filename: 'Tingdong.app',
-    kind: 'Android language-learning overlay',
-    kicker: 'Live Chinese, pinyin and English over any video',
+    kind: 'Chinese course with live captions',
+    kicker: 'Learn Chinese, then understand it when you hear it',
     summary:
-      'An Android app that listens to the video you are watching and floats what is being said on top of it: Chinese as it is spoken, then its pinyin and English.',
+      'A beginner’s Chinese course with lessons, flashcards and practice exams, and an Android overlay that captions real videos with Chinese, pinyin and English.',
     story:
-      'I am learning Chinese, and I want to get used to how people really speak in short videos. Stopping to look up a word means leaving the video, so Tingdong puts the words on top of it. Tap one for its meaning, hide the English to test yourself, and save what you want to learn. The name, 听懂, means to understand what you hear.',
+      'I am teaching myself Chinese. A course gets me the words, but the Chinese I want to understand is spoken fast, in short videos, by people who are not thinking of learners. Tingdong is for both: a path through HSK 1 and 2, a little at a time, and live captions that show those same words when real people say them. Words the course teaches stand out in the captions. The name, 听懂, means to understand what you hear.',
     evidence:
-      'A foreground service captures the sound of other apps and passes it to a streaming speech model that runs on the phone, so what you watch is never uploaded. A dictionary of 110,000 words splits the Chinese by how common each word is in speech, and sentences are cut without waiting for a pause. When an app refuses to be heard, the box notices and offers the microphone. The whole path from sound to English has run on an Android 16 emulator; testing on a real phone, and with Douyin and RedNote, comes next. Screenshots use made-up lines over a drawn video.',
+      'The course is a React and TypeScript web app with 25 units, 491 words, spaced-repetition flashcards, tone training and two practice exams. The captions are a Kotlin app: a foreground service passes the sound of other apps to a streaming speech model on the phone, a dictionary of 110,000 words splits the Chinese, and nothing you watch is uploaded. The two are separate programs today and are being joined; the public repository holds the captions so far. Those have run from sound to English on an Android 16 emulator, and a real phone comes next. Screenshots use a made-up learner and made-up lines.',
     status: 'In development',
     stack: stackOf(tingdongStack),
     stackGroups: tingdongStack,
-    tags: ['mobile'],
+    tags: ['mobile', 'web'],
     repository: 'https://github.com/MooketsiMagwaza/tingdong',
     featured: true,
     frame: 'bare',
@@ -268,6 +269,7 @@ export const projects: Project[] = [
     mark: '听',
     shots: [
       { file: 'cover', alt: 'Tingdong on a phone: a floating box with Chinese, pinyin and English over a drawn video of a noodle stall', caption: 'What is being said, on top of the video (made-up lines)', w: 1440, h: 1080 },
+      { file: 'course', alt: 'Three phones with the course: the path of lessons, the flashcards, and a page with study days and word memory', caption: 'The course: lessons, flashcards and progress (made-up learner)', w: 1440, h: 1080 },
       { file: 'word', alt: 'The floating box up close, with the word 辣椒 tapped and its meaning, hot pepper, below', caption: 'Tap a word to look it up (made-up lines)', w: 1440, h: 1080 },
       { file: 'screens', alt: 'Three phones: with pinyin and English, with only the Chinese, and with the box shrunk to a dot', caption: 'Hide what you already know (made-up lines)', w: 1440, h: 1080 },
       { file: 'saved', alt: 'Tingdong’s main screen with three saved words', caption: 'Saved words, ready to send to another app (sample words)', w: 1440, h: 1080 },
