@@ -959,8 +959,15 @@
 
   .credit {
     left: 12px;
-    bottom: calc(var(--dock-icon) + 34px);
+    /* --dock-icon is scoped to .dock, so it can't be used here. On phones the Dock's top edge
+       is ~70px from the bottom and windows end ~96px up, leaving a gap this fits into. */
+    bottom: 74px;
     max-width: 55vw;
+  }
+
+  /* Keyboard shortcuts don't apply on a touch screen; tapping the scrim to close is self-evident. */
+  .spotlight__foot {
+    display: none;
   }
 }
 
