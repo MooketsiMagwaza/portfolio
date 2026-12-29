@@ -107,6 +107,13 @@ const tandemStack: StackGroup[] = [
   { label: 'Connection', items: ['Tailscale', 'WebSockets', 'HTTP'] },
 ];
 
+const daymarkStack: StackGroup[] = [
+  { label: 'Interface', items: ['Astro', 'JavaScript', 'CSS'] },
+  { label: 'Team server', items: ['Node.js', 'SQLite', 'Server-sent events'] },
+  { label: 'Desktop', items: ['Tauri 2', 'Rust'] },
+  { label: 'Tooling', items: ['Playwright', 'Docker Compose', 'GitHub Actions'] },
+];
+
 const tagwiseStack: StackGroup[] = [
   { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'MapLibre'] },
   { label: 'Backend', items: ['Rust', 'Axum', 'nginx gateway'] },
@@ -115,7 +122,7 @@ const tagwiseStack: StackGroup[] = [
   { label: 'Tooling', items: ['Docker', 'Fumadocs', 'GitHub Actions'] },
 ];
 
-// Order is the order they are shown in: Tagwise, Tandem, Opaline, then University CS Docs; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
+// Order is the order they are shown in: Tagwise, Tandem, Opaline, then Daymark; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
 //
 // Adding a project is a data change: add an entry here and the Finder, Quick Look, Spotlight and the
 // Terminal all pick it up. Leave out `repository` while a repository is private and `shots` until there
@@ -201,29 +208,35 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'university-cs-docs',
-    name: 'University CS Docs',
-    filename: 'University CS Docs.webloc',
-    kind: 'Interactive learning platform',
-    kicker: 'Guided CS courses, code playgrounds and revision tools',
+    slug: 'daymark',
+    name: 'Daymark',
+    filename: 'Daymark.app',
+    kind: 'Collaborative calendar and workspace',
+    kicker: 'A calendar, pages and a canvas in one place',
     summary:
-      'A course-from-scratch learning platform for University of Botswana computer science, combining guided lessons, runnable playgrounds, flashcards, quizzes, and focused study tools.',
+      'A shared home for a small team: a visual calendar, block pages, a drawing canvas and a file library, all working on the same tasks.',
     story:
-      'University CS Docs is a guided teaching experience inspired by Debbie Stokes and Khan Academy. Each course starts with the foundations, develops ideas in sequence, and moves learners through explanations, worked examples, browser-based code practice, cheat sheets, flashcards, quizzes, chapter assessments, and further resources. CSI243 Functional Programming demonstrates the full model: a beginner-first Haskell course taught from core programming ideas through practical problem solving, with a built-in focus timer and study dashboard.',
+      'Planning a project usually means a calendar in one app, notes in another, and drawings in a third. I built Daymark to keep them together. A sticky note on the canvas can become a task, the task can be dragged onto a day, and a page can show it live. The interface is meant to be recognised at a glance: a call shows its people, a design shows its picture, and every project keeps one colour and one object everywhere it appears.',
     evidence:
-      'The live Next.js and MDX platform includes reusable course navigation, code playgrounds, review cards, assessments, progress and focus tools. It is backed by CI, CodeQL analysis, dependency review, project governance, and a documented contributor path so new courses and learning components can be added without rebuilding the platform.',
-    stack: ['Next.js', 'MDX', 'CI', 'CodeQL'],
-    tags: ['docs', 'web'],
-    repository: 'https://github.com/MooketsiMagwaza/university-cs-docs',
+      'The interface is an Astro site with plain JavaScript and CSS and no UI framework. The same build runs as a browser demo, on a Node and SQLite team server with live updates, and as a Tauri desktop app that saves its data as ordinary files. One set of design tokens feeds every screen, and a script rejects values from outside it. Unit and browser tests cover the app, including two people working on one server. All screenshots show sample data.',
+    status: 'In development',
+    stack: stackOf(daymarkStack),
+    stackGroups: daymarkStack,
+    tags: ['web', 'systems'],
+    repository: 'https://github.com/MooketsiMagwaza/daymark',
     featured: true,
-    frame: 'browser',
-    theme: { from: '#06241c', to: '#0f7a55', glow: '#5eead4' },
-    mark: 'CS',
+    frame: 'bare',
+    theme: { from: '#1d1147', to: '#5a35e0', glow: '#ffd84d' },
+    mark: 'D',
     shots: [
-      { file: 'functional-overview', alt: 'The CSI243 Functional Programming course overview with its chapter sequence and study tools', caption: 'CSI243 Functional Programming course overview', w: 1440, h: 900 },
-      { file: 'functional-thinking', alt: 'A Functional Thinking lesson with navigation, explanation and a Haskell code example', caption: 'Structured notes with worked Haskell examples', w: 1440, h: 900 },
-      { file: 'haskell-playground', alt: 'The browser-based Haskell playground with editable code and an output panel', caption: 'Haskell runs directly in the browser', w: 1440, h: 900 },
-      { file: 'functional-review', alt: 'The Functional Programming review page with flashcards and a chapter assessment', caption: 'Review with flashcards and assessment', w: 1440, h: 900 },
+      { file: 'cover', alt: 'Daymark’s Today screen on purple: a large green card for the next task with a blue laptop standing out of it, and the coming days in a black column', caption: 'Today: one thing to do next (sample data)', w: 1440, h: 1080 },
+      { file: 'week', alt: 'Daymark’s calendar week with a different card for each kind of work, and one task card lifted out in front', caption: 'A week of cards you can recognise (sample data)', w: 1440, h: 1080 },
+      { file: 'projects', alt: 'Three tall project cards in yellow, pink and green, each with its own object: a laptop, a drawing tablet and a darkroom timer', caption: 'Every project has its own colour and object (sample data)', w: 1440, h: 1080 },
+      { file: 'canvas', alt: 'A canvas seen at an angle, with a web page, a phone screen, sticky notes and live tasks joined by arrows', caption: 'A canvas for screens, flows and rough ideas (sample data)', w: 1440, h: 1080 },
+      { file: 'page', alt: 'A page with a sunset cover, a callout, to-dos and a link to another page', caption: 'Pages made of blocks, with links both ways (sample data)', w: 1440, h: 1080 },
+      { file: 'people', alt: 'Four people as coloured cards, with what each is doing and the hours planned', caption: 'Who is on what, and where the week goes (sample data)', w: 1440, h: 1080 },
+      { file: 'night', alt: 'The Today screen in dark mode', caption: 'The same day in dark mode (sample data)', w: 1440, h: 1080 },
+      { file: 'phone', alt: 'Three phones showing Today, Projects and the calendar', caption: 'The same app on a phone (sample data)', w: 1440, h: 1080 },
     ],
   },
 ];

@@ -11,7 +11,7 @@ export const profile = {
   sourceRepo: 'https://github.com/MooketsiMagwaza/portfolio',
   headline: 'Full-stack engineer building complete products from interface to infrastructure.',
   intro:
-    'I design and ship working software across product UI, backend APIs, databases, native integrations, CI/CD, and observability. Recent work includes offline geospatial software, pharmacy inventory and expiry workflows, Windows productivity tools, and interactive computer-science courses.',
+    'I design and ship working software across product UI, backend APIs, databases, native integrations, CI/CD, and observability. Recent work includes offline geospatial software, pharmacy inventory and expiry workflows, Windows productivity tools, and a visual calendar for small teams.',
   focus: ['Product systems', 'Backend engineering', 'Platform delivery'],
   invitation:
     'I’m always happy to talk about a thoughtful product, a stubborn systems problem, or work that genuinely helps people.',
@@ -48,8 +48,8 @@ export const principles: Principle[] = [
     body: 'Tests, traces, screenshots, and runbooks make the work easier to trust—and easier for the next person to continue.',
     points: ['Tests', 'Traces', 'Screenshots', 'Runbooks'],
     example: {
-      slug: 'university-cs-docs',
-      note: 'CI, CodeQL analysis, and dependency review run on every change, and a documented contributor path sits next to the code.',
+      slug: 'daymark',
+      note: 'Daymark’s tests put two people on one server and check that each sees the other’s changes, and a development log keeps the reason for each decision.',
     },
   },
 ];
