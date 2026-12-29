@@ -142,8 +142,9 @@ export function initTerminal(): void {
       group: 'Look around',
       run: () => {
         if (cwd) {
-          row({ t: `${cwd.name} — ${cwd.shots.length} screenshot${cwd.shots.length === 1 ? '' : 's'}`, c: 't-dim' });
-          cwd.shots.forEach((shot, i) => row({ t: pad(`${i + 1}. ${shot.caption}`, 34), c: 't-accent' }, { t: shot.alt, c: 't-dim' }));
+          const shots = shotsOf(cwd);
+          row({ t: `${cwd.name}: ${shots.length} screenshot${shots.length === 1 ? '' : 's'}`, c: 't-dim' });
+          shots.forEach((shot, i) => row({ t: `${pad(`${i + 1}. ${shot.caption}`, 32)}  `, c: 't-accent' }, { t: shot.alt, c: 't-dim' }));
           blank();
           row({ t: 'Try: ', c: 't-dim' }, 'open', { t: '   (opens it in the gallery)   or   ', c: 't-dim' }, 'cd ..');
           return;
