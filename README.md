@@ -94,7 +94,7 @@ thumbnail:
 | Opaline | Four full-screen captures | Synthetic-data captures maintained in Opaline's own `docs/images/` folder |
 | Tagwise | Five Mac-window shots and two iPhone shots | Captures of the browser app's sample workspace, copied from its own screenshots (raw screens in `public/images/tagwise/`) |
 | Tandem | Two Linux desktop views and two Android screens | Demo captures from the [Tandem repository](https://github.com/MooketsiMagwaza/tandem/tree/main/docs/images) |
-| University CS Docs | Four dark-mode CSI243 Functional Programming screenshots | The site draws the browser window around the course overview, lesson, Haskell playground and review page |
+| Daymark | Eight composed pictures, 1440 × 1080 | Made from the running app with its sample data by Daymark's own `npm run portfolio` |
 
 The baked images are WebP, with transparency, in `public/images/projects/<slug>/`.
 The first one of each project also has a `<file>-sm.webp` thumbnail, which is its

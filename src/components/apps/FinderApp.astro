@@ -9,8 +9,9 @@ import StackList from '@/components/StackList.astro';
 import { hasShots, projects, featuredProjects, shotsOf, tagLabels, type Project, type ProjectTag } from '@/data/projects';
 import { profile } from '@/data/site';
 
-const tags = Object.keys(tagLabels) as ProjectTag[];
 const tagCount = (tag: ProjectTag) => projects.filter((project) => project.tags.includes(tag)).length;
+// Only the tags a project uses, so no filter comes up empty.
+const tags = (Object.keys(tagLabels) as ProjectTag[]).filter((tag) => tagCount(tag) > 0);
 const firstSlug = projects[0]?.slug;
 const views = [
   { id: 'icons', label: 'as Icons', icon: 'grid' },
