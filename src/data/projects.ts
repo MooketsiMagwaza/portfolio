@@ -100,12 +100,11 @@ const stackOf = (groups: StackGroup[]): string[] => groups.flatMap((group) => gr
 
 // Each item was checked against the repository: the Cargo workspace and package.json, the compose files,
 // pyproject.toml and the CI workflows.
-const koriStack: StackGroup[] = [
-  { label: 'Frontend', items: ['Next.js', 'TypeScript', 'MapLibre', 'IndexedDB'] },
-  { label: 'Backend', items: ['Python', 'FastAPI'] },
-  { label: 'Data', items: ['PostGIS', 'Alembic'] },
-  { label: 'Observability', items: ['OpenTelemetry', 'Prometheus', 'Grafana', 'Tempo'] },
-  { label: 'Tooling', items: ['Docker', 'GitHub Actions'] },
+const tandemStack: StackGroup[] = [
+  { label: 'Android', items: ['Kotlin', 'Jetpack Compose', 'OkHttp'] },
+  { label: 'Linux service', items: ['Rust', 'Axum', 'Tokio', 'D-Bus'] },
+  { label: 'Desktop', items: ['Tauri 2', 'JavaScript', 'HTML', 'CSS'] },
+  { label: 'Connection', items: ['Tailscale', 'WebSockets', 'HTTP'] },
 ];
 
 const tagwiseStack: StackGroup[] = [
@@ -116,7 +115,7 @@ const tagwiseStack: StackGroup[] = [
   { label: 'Tooling', items: ['Docker', 'Fumadocs', 'GitHub Actions'] },
 ];
 
-// Order is the order they are shown in: Tagwise, Kori, Opaline, then University CS Docs; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
+// Order is the order they are shown in: Tagwise, Tandem, Opaline, then University CS Docs; the first is selected when the desktop opens. (Tsela and StockLink are company assets and are not shown here.)
 //
 // Adding a project is a data change: add an entry here and the Finder, Quick Look, Spotlight and the
 // Terminal all pick it up. Leave out `repository` while a repository is private and `shots` until there
@@ -153,29 +152,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'kori',
-    name: 'Kori',
-    filename: 'Kori.app',
-    kind: 'Safari and wildlife app',
-    kicker: 'Offline-first wildlife sightings for Botswana',
-    summary:
-      'An offline-first safari and wildlife platform for Botswana: real downloadable maps, track-only guidance, private-by-design sightings, and a review workflow that keeps working beyond mobile coverage.',
-    story:
-      'Kori began with two Botswana-specific constraints that ordinary map and social apps do not solve well: safari routes often lose mobile coverage, and publishing an animal’s exact live location can be unsafe. Named after the kori bustard, kgori in Setswana, it lets a visitor log a sighting on the phone, keep it there until a connection returns, and pass it to another phone with a QR code. Downloaded maps keep the basemap, position and routing available offline, while guidance follows mapped roads and tracks only. Every shared sighting is reviewed and delayed, normal species appear as a 1 km area, and sensitive species such as rhino and pangolin appear only as a 10 km area after 7 days and are never guided to.',
-    evidence:
-      'Four web apps make up the front end: a phone-first field app, a landing site, a review console and API docs, written in Next.js and TypeScript. In the field app a sighting is saved in IndexedDB, photos are redrawn on the phone to strip hidden location data, and downloaded PMTiles packs are drawn locally with MapLibre. A private Savuti pack combines an OpenStreetMap vector basemap and routing graph with Sentinel-2 imagery; its satellite-first view, attribution, local storage, OSM-track routing and offline reload passed 16 of 16 automated checks. The private park pack and its screenshots remain off the web pending wildlife-authority guidance. The backend is a FastAPI and PostGIS service with Alembic migrations and scheduled lifecycle jobs. Authentication, object storage, Prometheus, Grafana, Tempo, OpenTelemetry, backups, recovery tooling, Docker Compose and GitHub Actions form the operating foundation. The backend is built and tested, but the apps do not call it yet.',
-    stack: stackOf(koriStack),
-    stackGroups: koriStack,
-    tags: ['mobile'],
-    repository: 'https://github.com/MooketsiMagwaza/kori',
+    slug: 'tandem',
+    name: 'Tandem',
+    filename: 'Tandem.app',
+    kind: 'Linux and Android companion',
+    kicker: 'Review a command from your phone',
+    summary: 'Follow Claude Code and Codex from Android, return to a running terminal and answer phone calls from Linux.',
+    story: 'A single command can hold up a coding session while I’m away from my laptop. I built Tandem so I could read that command on my phone and approve or decline it there. When a reply needs more context, I can open the same terminal and see what happened before the request.',
+    evidence: 'A Rust service keeps sessions available when the desktop window closes. The Android app and Tauri window share a WebSocket protocol over Tailscale. Terminal access requires a separate approval on the laptop. If a file transfer stalls, the service reports the last confirmed byte so the upload can resume.',
+    stack: stackOf(tandemStack),
+    stackGroups: tandemStack,
+    tags: ['mobile', 'systems'],
+    repository: 'https://github.com/MooketsiMagwaza/tandem',
     featured: true,
     frame: 'bare',
-    theme: { from: '#0b3a52', to: '#146c2e', glow: '#9fe3c4' },
+    theme: { from: '#181410', to: '#402118', glow: '#ff5633' },
     shots: [
-      { file: 'flow', alt: 'Three iPhone frames showing Kori home, log-a-sighting and sightings-list screens', caption: 'The offline field flow: start, log, and review sightings', w: 1400, h: 1041 },
-      { file: 'home-phone', alt: 'Kori home screen in an iPhone frame, with offline status and actions to log, open the map or scan a code', caption: 'Home: the field workflow starts on the phone', w: 600, h: 1293 },
-      { file: 'log-phone', alt: 'Kori log-a-sighting screen in an iPhone frame with a searchable species list', caption: 'Log a sighting, saved locally first', w: 600, h: 1293 },
-      { file: 'sightings-phone', alt: 'Kori sightings screen in an iPhone frame showing reviewed sightings as areas rather than exact points', caption: 'Reviewed sightings are shown as areas, never exact points', w: 600, h: 1293 },
+      { file: 'desktop-home', alt: 'Tandem on Linux showing laptop readings and coding sessions', caption: 'Laptop activity and coding sessions', w: 1240, h: 780 },
+      { file: 'phone-agents', alt: 'Android view of coding agents and their activity', caption: 'Claude Code and Codex on Android', w: 540, h: 1170 },
+      { file: 'desktop-phone', alt: 'Tandem desktop showing a paired phone and its controls', caption: 'Phone controls on the Linux desktop', w: 1240, h: 780 },
+      { file: 'phone-day', alt: 'Android charts of laptop activity over time', caption: 'Laptop readings throughout the day', w: 540, h: 1170 },
     ],
   },
   {

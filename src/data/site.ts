@@ -56,12 +56,12 @@ export const principles: Principle[] = [
 
 /** The "Technical toolkit" from the GitHub profile README. */
 export const stackGroups: { label: string; items: string[] }[] = [
-  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python', 'SQL', 'Go', 'Java'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Rust', 'Python', 'SQL', 'Go', 'Java', 'Kotlin'] },
   { label: 'Frontend', items: ['React', 'Next.js', 'Vite', 'Responsive UI', 'Accessibility', 'IndexedDB'] },
   { label: 'Backend', items: ['Axum', 'FastAPI', 'REST APIs', 'Authentication', 'Background jobs'] },
   { label: 'Data', items: ['PostgreSQL', 'PostGIS', 'pgRouting', 'Redis', 'SQLAlchemy', 'sqlx', 'Alembic'] },
   { label: 'DevOps & observability', items: ['Docker', 'nginx', 'GitHub Actions', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Tempo'] },
-  { label: 'Native & geospatial', items: ['Tauri 2', 'Windows APIs', 'WebView2', 'MapLibre', 'PMTiles'] },
+  { label: 'Native & geospatial', items: ['Android', 'Jetpack Compose', 'Tauri 2', 'Windows APIs', 'WebView2', 'MapLibre', 'PMTiles'] },
 ];
 
 /** Where the desktop-in-a-browser idea comes from. */

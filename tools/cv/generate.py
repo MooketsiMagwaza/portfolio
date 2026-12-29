@@ -21,6 +21,9 @@ RULE = colors.HexColor("#333333")
 def register_fonts() -> tuple[str, str, str]:
     fonts = Path("C:/Windows/Fonts")
     regular, bold, italic = fonts / "times.ttf", fonts / "timesbd.ttf", fonts / "timesi.ttf"
+    if not regular.exists():
+        fonts = Path("/usr/share/fonts/liberation")
+        regular, bold, italic = (fonts / f"LiberationSerif-{weight}.ttf" for weight in ("Regular", "Bold", "Italic"))
     if regular.exists() and bold.exists() and italic.exists():
         pdfmetrics.registerFont(TTFont("CVSerif", regular))
         pdfmetrics.registerFont(TTFont("CVSerif-Bold", bold))
@@ -153,22 +156,22 @@ def build(output: Path) -> None:
     )
     story.append(
         entry(
-            "Kori - Offline-First Wildlife Platform",
-            "https://github.com/MooketsiMagwaza/kori",
+            "Tandem - Linux and Android Companion",
+            "https://github.com/MooketsiMagwaza/tandem",
             "2026",
-            "Product design, full-stack engineering, geospatial data, privacy, and operations",
+            "Rust, Kotlin, Jetpack Compose, Tauri, and Tailscale",
             [
-                "Built four Next.js/TypeScript apps for low-connectivity safari use: a phone field app, landing site, review console, and API reference; sightings queue in IndexedDB and sync when connectivity returns.",
-                "Implemented MapLibre/PMTiles offline maps, QR sharing, photo-metadata removal, delayed coarse location sharing, and track-only routing; a private Savuti satellite pack passed 16/16 offline checks.",
-                "Developed a tested FastAPI/PostGIS backend with migrations, accounts, scoped API keys, uploads, reviews, trips, lifecycle jobs, Docker Compose, OpenTelemetry, Prometheus, Grafana, Tempo, backups, and CI.",
+                "Built a Rust service, a Linux desktop app and an Android client to follow Claude Code and Codex sessions and review command requests from a phone.",
+                "Added fingerprint confirmation for Claude approvals and a separate pairing check for terminal access. Used tmux to keep sessions running after the phone disconnects.",
+                "Implemented resumable file uploads over HTTP and tested two-way messages over WebSockets, including device selection and delivery acknowledgements.",
             ],
         )
     )
 
     story.extend(section("Technical Skills"))
     skill_groups = [
-        ("Languages", "TypeScript, Rust, Python, SQL, JavaScript, Go, Java"),
-        ("Frameworks", "React, Next.js, Vite, Axum, FastAPI, Tauri 2, SQLAlchemy"),
+        ("Languages", "TypeScript, Rust, Python, SQL, JavaScript, Go, Java, Kotlin"),
+        ("Frameworks", "React, Next.js, Vite, Axum, FastAPI, Tauri 2, Jetpack Compose, SQLAlchemy"),
         ("Developer Tools", "Git, Docker, nginx, GitHub Actions, Kubernetes, OpenTelemetry, Prometheus, Grafana, Tempo, Trivy"),
         ("Data & Platforms", "PostgreSQL, PostGIS, Redis, IndexedDB, sqlx, Alembic, MapLibre, PMTiles, WebView2, Windows APIs"),
     ]
