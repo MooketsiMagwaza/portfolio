@@ -257,7 +257,7 @@ export const projects: Project[] = [
     story:
       'I am teaching myself Chinese. A course gets me the words, but the Chinese I want to understand is spoken fast, in short videos, by people who are not thinking of learners. Tingdong is for both: a path through HSK 1 and 2, a little at a time, and live captions that show those same words when real people say them. Words the course teaches stand out in the captions. The name, 听懂, means to understand what you hear.',
     evidence:
-      'The course is a React and TypeScript web app with 25 units, 491 words and 371 characters to write from memory. It keeps a chance of recall for every word and picks each quiz question from it, next to spaced-repetition flashcards, tone training, stories and practice exams. The captions are a Kotlin app: a foreground service passes the sound of other apps to a streaming speech model on the phone, a dictionary of 110,000 words splits the Chinese, and nothing you watch is uploaded. The two are separate programs today and are being joined; the public repository holds the captions so far. Those have run from sound to English on an Android 16 emulator, and a real phone comes next. Screenshots use a made-up learner and made-up lines.',
+      'The course is a React and TypeScript web app with 25 units, 491 words and 371 characters to write from memory. It keeps a chance of recall for every word and picks each quiz question from it, next to spaced-repetition flashcards, tone training, stories, practice exams and a wall of paintings about Chinese culture. The captions are a Kotlin app: a foreground service passes the sound of other apps to a streaming speech model on the phone, a dictionary of 110,000 words splits the Chinese, and nothing you watch is uploaded. The Android app holds both halves: it opens on the course, and a word saved from a video comes back as a flashcard with the line it was heard in. The course also runs in the browser, and a website holds the documentation. The app has run from sound to English on an Android 16 emulator, and a real phone comes next. Screenshots use a made-up learner and made-up lines.',
     status: 'In development',
     stack: stackOf(tingdongStack),
     stackGroups: tingdongStack,
@@ -268,11 +268,12 @@ export const projects: Project[] = [
     theme: { from: '#16302a', to: '#1f4436', glow: '#f05a1a' },
     mark: '听',
     shots: [
-      { file: 'cover', alt: 'Tingdong on a phone: a floating box with Chinese, pinyin and English over a drawn video of a noodle stall', caption: 'What is being said, on top of the video (made-up lines)', w: 1440, h: 1080 },
+      { file: 'cover', alt: 'Tingdong on a phone: a floating box with Chinese, pinyin and English over a painted video of a noodle stall, next to a woman with earphones and a phone', caption: 'What is being said, on top of the video (made-up lines)', w: 1440, h: 1080 },
       { file: 'course', alt: 'Three phones with the course: today’s plan, a new character with its parts and a memory hook, and a right answer in a quiz', caption: 'The course: a plan for the day, characters and quizzes (made-up learner)', w: 1440, h: 1080 },
       { file: 'word', alt: 'The floating box up close, with the word 辣椒 tapped and its meaning, hot pepper, below', caption: 'Tap a word to look it up (made-up lines)', w: 1440, h: 1080 },
       { file: 'screens', alt: 'Three phones: with pinyin and English, with only the Chinese, and with the box shrunk to a dot', caption: 'Hide what you already know (made-up lines)', w: 1440, h: 1080 },
-      { file: 'saved', alt: 'Tingdong’s main screen with three saved words', caption: 'Saved words, ready to send to another app (sample words)', w: 1440, h: 1080 },
+      { file: 'saved', alt: 'Tingdong’s main screen with three saved words', caption: 'Saved words, which come back as flashcards (sample words)', w: 1440, h: 1080 },
+      { file: 'culture', alt: 'Six paintings: a Peking opera face, a lion dance, tea being poured, hotpot, Spring Festival and a train through a building in Chongqing', caption: 'Food, festivals and places, each with its word', w: 1440, h: 1080 },
     ],
   },
 ];
