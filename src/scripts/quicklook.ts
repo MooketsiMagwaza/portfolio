@@ -1,5 +1,5 @@
 import { projects, shotsOf } from '@/data/projects';
-import { $, $$, must } from './lib';
+import { $, $$, must, onSwipe } from './lib';
 
 let root: HTMLElement;
 let panel: HTMLElement;
@@ -36,12 +36,22 @@ const stepActive = (delta: number): boolean => {
   return true;
 };
 
+export type QuickLookEvent = { slug: string; shot: number; delta: number };
+
+/** Tell Finder which project and screenshot are on show, so it can keep up or pick the next project. */
+function report(name: 'ql:step' | 'ql:close', delta: number, page = activePage()): void {
+  if (!page) return;
+  const detail: QuickLookEvent = { slug: page.dataset.ql ?? '', shot: Number(page.dataset.current ?? 0), delta };
+  document.dispatchEvent(new CustomEvent(name, { detail }));
+}
+
 export function openQuickLook(slug: string, shot = 0): void {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) return;
 
   $$('[data-ql]', root).forEach((page) => {
     page.hidden = page.dataset.ql !== slug;
+    page.scrollTop = 0;
   });
   showShot(slug, shot);
   must('[data-ql-title]', root).textContent = project.filename;
@@ -58,9 +68,11 @@ export function openQuickLook(slug: string, shot = 0): void {
 
 export function closeQuickLook(): void {
   if (root.hidden) return;
+  const page = activePage();
   root.hidden = true;
   previousFocus?.focus({ preventScroll: true });
   previousFocus = null;
+  if (page) report('ql:close', 0, page);
 }
 
 export function initQuickLook(): void {
@@ -79,12 +91,17 @@ export function initQuickLook(): void {
     });
   });
 
+  $$('.quicklook__stage', root).forEach((stage) => onSwipe(stage, stepActive));
+
   // Space or Escape dismisses, like the real Quick Look. Capture so nothing underneath reacts.
   document.addEventListener(
     'keydown',
     (event) => {
       if (root.hidden) return;
-      if (event.key === 'Escape' || event.key === ' ') {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // A focused button or thumbnail keeps its own Space.
+      const onControl = Boolean((event.target as Element).closest('button, a'));
+      if (event.key === 'Escape' || (event.key === ' ' && !onControl)) {
         event.preventDefault();
         event.stopPropagation();
         closeQuickLook();
@@ -94,13 +111,23 @@ export function initQuickLook(): void {
           event.preventDefault();
           event.stopPropagation();
         }
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        // Up and down change the project, and Finder decides which one is next.
+        event.preventDefault();
+        event.stopPropagation();
+        panel.focus({ preventScroll: true });
+        report('ql:step', event.key === 'ArrowDown' ? 1 : -1);
+      } else if (event.key === 'PageDown' || event.key === 'PageUp') {
+        event.preventDefault();
+        const page = activePage();
+        page?.scrollBy({ top: page.clientHeight * (event.key === 'PageDown' ? 0.85 : -0.85) });
       } else if (event.key === 'Tab') {
         // Keep focus inside the dialog.
         const focusable = $$<HTMLElement>('a[href], button', panel).filter((el) => !el.closest('[hidden]'));
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (!first || !last) return;
-        if (event.shiftKey && document.activeElement === first) {
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
           event.preventDefault();
           last.focus();
         } else if (!event.shiftKey && document.activeElement === last) {

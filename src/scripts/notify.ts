@@ -10,9 +10,9 @@ type NotifyOptions = {
 };
 
 /** A macOS-style banner in the top-right corner. */
-export function notify({ title, body, icon = 'logo', timeout = 6500, onClick }: NotifyOptions): void {
+export function notify({ title, body, icon = 'logo', timeout = 6500, onClick }: NotifyOptions): () => void {
   const host = $('[data-notifications]');
-  if (!host) return;
+  if (!host) return () => {};
 
   const banner = document.createElement('button');
   banner.type = 'button';
@@ -45,4 +45,5 @@ export function notify({ title, body, icon = 'logo', timeout = 6500, onClick }: 
 
   host.append(banner);
   timer = window.setTimeout(dismiss, timeout);
+  return dismiss;
 }

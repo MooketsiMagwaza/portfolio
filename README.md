@@ -17,10 +17,11 @@ Live at <https://mooketsimagwaza.github.io/portfolio/>.
 | **Mail** | A compose window. Sending hands the draft to your own mail app; nothing is sent from the page. |
 | **Profile and CV** | The recruiter-first opening window: overview, CV actions, technical toolkit, and credits. |
 | **Spotlight** | <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> (or `/`) searches projects, apps, and actions. |
+| **Keyboard** | Arrow keys act on whatever is in front, <kbd>1</kbd>–<kbd>4</kbd> open the Dock's apps, <kbd>Esc</kbd> closes, and <kbd>?</kbd> lists every shortcut (`src/scripts/keyboard.ts`). |
 | **Control Center** | Light/dark appearance and a reduce-motion switch. |
 
 Windows can be dragged, resized, zoomed, and minimised into the Dock. On phones
-each window becomes a full-screen card. Content is rendered on the server, so
+each window becomes a full-screen card, a swipe pages through screenshots, and controls are sized for fingers. Content is rendered on the server, so
 the site stays readable without JavaScript.
 
 ## Local development

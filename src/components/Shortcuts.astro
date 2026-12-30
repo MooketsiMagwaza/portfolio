@@ -1,0 +1,60 @@
+---
+import Icon from '@/components/Icon.astro';
+import { apps } from '@/data/apps';
+
+const dockApps = apps.filter((app) => app.dock);
+const sections: { title: string; rows: { keys: string[]; does: string }[] }[] = [
+  {
+    title: 'Anywhere',
+    rows: [
+      { keys: ['/'], does: 'Search' },
+      ...dockApps.map((app, index) => ({ keys: [String(index + 1)], does: app.title })),
+      { keys: ['Esc'], does: 'Close what is in front' },
+      { keys: ['?'], does: 'Show these shortcuts' },
+    ],
+  },
+  {
+    title: 'Projects',
+    rows: [
+      { keys: ['←', '→'], does: 'Previous or next project' },
+      { keys: ['↑', '↓'], does: 'Previous or next screenshot' },
+      { keys: ['Space'], does: 'Quick Look' },
+      { keys: ['PgUp', 'PgDn'], does: 'Scroll the details' },
+    ],
+  },
+  {
+    title: 'Quick Look',
+    rows: [
+      { keys: ['←', '→'], does: 'Previous or next screenshot' },
+      { keys: ['↑', '↓'], does: 'Previous or next project' },
+      { keys: ['Space'], does: 'Close' },
+    ],
+  },
+];
+---
+
+<dialog class="shortcuts" data-shortcuts aria-labelledby="shortcuts-title">
+  <div class="shortcuts__panel">
+    <header class="shortcuts__head">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button class="quicklook__close" type="button" aria-label="Close" data-shortcuts-close><Icon name="close" size={12} /></button>
+    </header>
+    <div class="shortcuts__body">
+      {
+        sections.map((section) => (
+          <section>
+            <h3>{section.title}</h3>
+            <dl>
+              {section.rows.map((row) => (
+                <div>
+                  <dt>{row.does}</dt>
+                  <dd>{row.keys.map((key) => <kbd>{key}</kbd>)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</dialog>

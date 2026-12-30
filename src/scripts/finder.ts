@@ -1,6 +1,6 @@
 import { hasShots, projects, shotsOf, tagLabels, type Project, type ProjectTag } from '@/data/projects';
-import { $, $$, must, openExternal, prefersReducedMotion } from './lib';
-import { openQuickLook } from './quicklook';
+import { $, $$, must, onSwipe, prefersReducedMotion } from './lib';
+import { openQuickLook, type QuickLookEvent } from './quicklook';
 import { openApp } from './windows';
 
 export type FinderView = 'gallery' | 'icons' | 'list';
@@ -124,7 +124,10 @@ export function selectProject(slug: string, options: { focus?: boolean } = {}): 
   const el = $<HTMLElement>(`[data-view-panel]:not([hidden]) [data-project="${slug}"]`, root);
   if (el) {
     revealInStrip(el);
-    if (options.focus) el.focus({ preventScroll: true });
+    if (options.focus) {
+      el.focus({ preventScroll: true });
+      if (state.view !== 'gallery') el.scrollIntoView({ block: 'nearest' });
+    }
   }
 }
 
@@ -169,6 +172,38 @@ function move(delta: number, vertical: boolean): void {
   }
   const next = items[Math.min(items.length - 1, Math.max(0, index + step))];
   if (next?.dataset.project) selectProject(next.dataset.project, { focus: true });
+}
+
+/** Keys for the Projects window, whichever part of it has focus. Returns true when the key was used. */
+export function finderKey(event: KeyboardEvent): boolean {
+  const target = event.target as HTMLElement;
+  switch (event.key) {
+    case 'ArrowRight':
+      move(1, false);
+      return true;
+    case 'ArrowLeft':
+      move(-1, false);
+      return true;
+    case 'ArrowDown':
+      move(1, true);
+      return true;
+    case 'ArrowUp':
+      move(-1, true);
+      return true;
+    case 'Home':
+    case 'End': {
+      const slug = visibleSlugs().at(event.key === 'Home' ? 0 : -1);
+      if (slug) selectProject(slug, { focus: true });
+      return true;
+    }
+    case ' ':
+    case 'Enter':
+      // Other buttons and links keep their own Space and Enter.
+      if (!state.selected || target.closest('a, button:not([data-project])')) return false;
+      openQuickLook(state.selected, currentShot(state.selected));
+      return true;
+  }
+  return false;
 }
 
 function wireTilt(): void {
@@ -236,45 +271,37 @@ export function initFinder(): void {
     render();
   });
 
-  root.addEventListener('keydown', (event) => {
-    const target = event.target as HTMLElement;
-    if (target.tagName === 'INPUT') {
-      if (event.key === 'Escape') {
-        (target as HTMLInputElement).value = '';
-        state.query = '';
-        render();
-      }
-      return;
-    }
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    switch (event.key) {
-      case 'ArrowRight':
-        event.preventDefault();
-        return move(1, false);
-      case 'ArrowLeft':
-        event.preventDefault();
-        return move(-1, false);
-      case 'ArrowDown':
-        event.preventDefault();
-        return move(1, true);
-      case 'ArrowUp':
-        event.preventDefault();
-        return move(-1, true);
-      case ' ':
-        if (state.selected && !target.closest('a, button:not([data-project]), [data-set-view], [data-filter-btn], [data-quicklook]')) {
-          event.preventDefault();
-          openQuickLook(state.selected, currentShot(state.selected));
-        }
-        return;
-      case 'Enter': {
-        const project = bySlug(state.selected);
-        if (project?.repository && target.closest('[data-project]')) {
-          event.preventDefault();
-          openExternal(project.repository);
-        }
-      }
+  // In the search field: Down or Enter goes to the results, and Escape clears before it leaves.
+  must<HTMLInputElement>('[data-finder-search]', root).addEventListener('keydown', (event) => {
+    const input = event.currentTarget as HTMLInputElement;
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      state.query = '';
+      render();
+    } else if ((event.key === 'ArrowDown' || event.key === 'Enter') && state.selected) {
+      event.preventDefault();
+      selectProject(state.selected, { focus: true });
     }
   });
+
+  // Quick Look browses the same projects, and Finder follows along behind it.
+  document.addEventListener('ql:step', (event) => {
+    const { slug, shot, delta } = (event as CustomEvent<QuickLookEvent>).detail;
+    state.shots[slug] = shot;
+    const slugs = visibleSlugs();
+    const next = slugs[slugs.indexOf(slug) + delta];
+    if (!next) return;
+    selectProject(next);
+    openQuickLook(next, currentShot(next));
+  });
+  document.addEventListener('ql:close', (event) => {
+    const { slug, shot } = (event as CustomEvent<QuickLookEvent>).detail;
+    state.shots[slug] = shot;
+    selectProject(slug, { focus: Boolean(document.activeElement?.matches('[data-project]')) });
+  });
+
+  onSwipe(must('.gallery__stage', root), (delta) => state.selected && stepShot(state.selected, delta));
 
   wireTilt();
   render();

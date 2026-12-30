@@ -131,7 +131,7 @@ const themeVars = (project: Project) => `--g1:${project.theme.from};--g2:${proje
               ))
             }
           </div>
-          <aside class="inspector scroll-fade" aria-label="Project details" aria-live="polite">
+          <aside class="inspector scroll-fade" aria-label="Project details">
             {
               projects.map((project) => (
                 <div class="inspector__panel" data-panel={project.slug} hidden={project.slug !== firstSlug}>

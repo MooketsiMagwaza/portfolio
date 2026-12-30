@@ -1,8 +1,8 @@
-import { projects } from '@/data/projects';
 import { initAppUi } from './appui';
 import { initDock } from './dock';
 import { initFinder } from './finder';
-import { isApple, modKey } from './lib';
+import { initKeyboard } from './keyboard';
+import { isTouch } from './lib';
 import { initMenus } from './menus';
 import { notify } from './notify';
 import { initQuickLook } from './quicklook';
@@ -19,17 +19,16 @@ function openFirstWindows(): void {
 
 function welcome(): void {
   const hint = document.createElement('span');
-  hint.append(`CV, technical toolkit, and ${projects.length} selected projects. Press `);
-  const key = document.createElement('kbd');
-  key.textContent = isApple ? '⌘K' : `${modKey}K`.trim();
-  hint.append(key, ' to search the portfolio.');
-  notify({
-    title: 'Welcome',
-    body: hint,
-    icon: 'contacts',
-    timeout: 7000,
-    onClick: () => openApp('about'),
-  });
+  if (isTouch()) {
+    hint.append('Tap an app below to look around. Swipe a screenshot to see the next one.');
+  } else {
+    const key = document.createElement('kbd');
+    key.textContent = '?';
+    hint.append('Use the arrow keys to look around. Press ', key, ' for every shortcut.');
+  }
+  const dismiss = notify({ title: 'Welcome', body: hint, icon: 'contacts', timeout: 7000 });
+  // It has done its job once someone starts exploring.
+  document.addEventListener('wm:change', dismiss, { once: true });
 }
 
 function boot(): void {
@@ -43,6 +42,7 @@ function boot(): void {
   initStatusBar();
   initTerminal();
   initAppUi();
+  initKeyboard();
 
   openFirstWindows();
   window.setTimeout(welcome, 1600);

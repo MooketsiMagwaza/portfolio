@@ -133,6 +133,21 @@ export function focusApp(id: AppId): void {
   }
 }
 
+/** Put the keyboard in the front window, unless it is already there. */
+export function focusFront(): boolean {
+  const el = activeId ? wins.get(activeId)?.el : undefined;
+  if (!el) return false;
+  if (!el.contains(document.activeElement)) el.focus({ preventScroll: true });
+  return true;
+}
+
+/** After a window goes away, hand its focus to the next window, or to its Dock icon when none is left. */
+function passFocus(from: Win): void {
+  const active = document.activeElement;
+  if (active !== document.body && !from.el.contains(active)) return;
+  if (!focusFront()) ($(`[data-dock="${from.id}"]`) ?? $('.dock__btn'))?.focus({ preventScroll: true });
+}
+
 /** A brief pulse on a window that's already open, so clicking its Dock icon (or a Spotlight
  *  result, or an "open project" link) again never feels like nothing happened. */
 function nudge(win: Win): void {
@@ -165,6 +180,7 @@ export function openApp(id: AppId, options: { rect?: Partial<Rect> } = {}): void
     focusApp(id);
     nudge(win);
     emit('nudge', id);
+    focusFront();
     return;
   }
 
@@ -206,6 +222,7 @@ export function closeApp(id: AppId): void {
 
   emit('close', id);
   activateTop();
+  passFocus(win);
 }
 
 /** The Dock icon a window should shrink into (falls back to the Dock's centre). */
@@ -231,6 +248,7 @@ export function minimizeApp(id: AppId): void {
   win.el.classList.add('is-minimized');
   emit('minimize', id);
   activateTop();
+  passFocus(win);
 }
 
 export function restoreApp(id: AppId): void {
@@ -241,6 +259,7 @@ export function restoreApp(id: AppId): void {
   win.el.style.zIndex = String(++zTop);
   setActive(id);
   emit('restore', id);
+  focusFront();
 }
 
 export function toggleZoom(id: AppId): void {

@@ -77,3 +77,22 @@ export const isTypingTarget = (target: EventTarget | null): boolean => {
   if (!el) return false;
   return el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
 };
+
+/** Touch screens without a mouse, where keyboard hints would only be noise. */
+export const isTouch = (): boolean => matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+/** Call back with 1 (next) or -1 (previous) when a finger swipes sideways across `el`. Needs `touch-action: pan-y`. */
+export function onSwipe(el: HTMLElement, swipe: (delta: 1 | -1) => void): void {
+  let start: { id: number; x: number; y: number } | null = null;
+  el.addEventListener('pointerdown', (event) => {
+    start = event.pointerType !== 'mouse' && event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+  });
+  el.addEventListener('pointercancel', () => (start = null));
+  el.addEventListener('pointerup', (event) => {
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) swipe(dx < 0 ? 1 : -1);
+  });
+}
