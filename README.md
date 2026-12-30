@@ -93,8 +93,8 @@ thumbnail:
 | Project | Images | Where they come from |
 | --- | --- | --- |
 | Opaline | Four full-screen captures | Synthetic-data captures maintained in Opaline's own `docs/images/` folder |
-| Tagwise | Five Mac-window shots and two iPhone shots | Captures of the browser app's sample workspace, copied from its own screenshots (raw screens in `public/images/tagwise/`) |
-| Tandem | Two Linux desktop views and two Android screens | Demo captures from the [Tandem repository](https://github.com/MooketsiMagwaza/tandem/tree/main/docs/images) |
+| Tagwise | A cover, five Mac-window shots and two iPhone shots | Captures of the browser app's sample workspace, copied from its own screenshots (raw screens in `public/images/tagwise/`) |
+| Tandem | A cover, two Linux desktop views and two Android screens | Demo captures from the [Tandem repository](https://github.com/MooketsiMagwaza/tandem/tree/main/docs/images) |
 | Daymark | Eight composed pictures, 1440 × 1080 | Made from the running app with its sample data by Daymark's own `npm run portfolio` |
 | Tingdong | Six composed pictures, 1440 × 1080 | Made from the app's own screens, with made-up lines, by Tingdong's `tools/pictures.sh` |
 
