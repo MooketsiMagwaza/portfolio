@@ -30,6 +30,8 @@ export const openCV = (): void => {
   window.location.href = asset('Mooketsi-Magwaza-CV.pdf');
 };
 
+export const showShortcuts = (): void => void document.dispatchEvent(new CustomEvent('shortcuts:open'));
+
 export function showCredits(): void {
   openApp('about');
   document.dispatchEvent(new CustomEvent('about:tab', { detail: 'credits' }));

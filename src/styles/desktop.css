@@ -924,8 +924,103 @@
   to { opacity: 1; }
 }
 
+/* Keyboard shortcuts ------------------------------------------------------ */
+.shortcuts {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  color: var(--fg);
+  background: var(--window-bg);
+  box-shadow: var(--shadow-win);
+}
+
+.shortcuts[open] {
+  animation: pop-in 0.16s var(--ease-out);
+}
+
+.shortcuts::backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.shortcuts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 0 22px;
+}
+
+.shortcuts__head h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.shortcuts__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px 28px;
+  padding: 16px 22px 24px;
+}
+
+.shortcuts h3 {
+  margin-bottom: 6px;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.shortcuts dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+}
+
+.shortcuts dd {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin: 0;
+}
+
+.shortcuts kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--control-bg);
+  box-shadow: 0 0 0 0.5px var(--hairline);
+  font: 12px var(--font-ui);
+  text-align: center;
+}
+
 /* Small screens: an iPad-style home screen ------------------------------- */
 @media (max-width: 720px) {
+  :root {
+    --menubar-h: 40px;
+  }
+
+  .mb-item {
+    height: 36px;
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  /* Clear of the window's own controls, which sit at the top. */
+  .notifications {
+    top: auto;
+    bottom: 100px;
+  }
+
+  .quicklook__stage {
+    --pad-x: 14px;
+    --pad-top: 14px;
+    --pad-bottom: 14px;
+  }
+
   .menubar__left .mb-item--menu {
     display: none;
   }

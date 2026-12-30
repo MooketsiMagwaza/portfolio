@@ -4,7 +4,7 @@ import { getView, setView, type FinderView } from './finder';
 import { $, $$, appIcon, must, modKey } from './lib';
 import { toggleSpotlight } from './spotlight';
 import { getTheme, setTheme } from './theme';
-import { closeApp, focusApp, getActiveId, isMinimized, listWindows, minimizeApp, openApp, restoreApp, toggleZoom } from './windows';
+import { closeApp, getActiveId, isMinimized, listWindows, minimizeApp, openApp, restoreApp, toggleZoom } from './windows';
 
 type MenuItem =
   | 'sep'
@@ -105,13 +105,14 @@ const menus: Record<string, () => MenuItem[]> = {
       items.push({
         label: entry.minimized ? `${app.title} (minimized)` : app.title,
         checked: entry.active,
-        run: () => (isMinimized(entry.id) ? restoreApp(entry.id) : focusApp(entry.id)),
+        run: () => (isMinimized(entry.id) ? restoreApp(entry.id) : openApp(entry.id)),
       });
     });
     return items;
   },
 
   help: () => [
+    { label: 'Keyboard Shortcuts', shortcut: '?', run: actions.showShortcuts },
     { label: 'Search', shortcut: `${modKey}K`, run: toggleSpotlight },
     { label: 'Credits & Inspiration', run: actions.showCredits },
     'sep',
@@ -125,7 +126,7 @@ let layer: HTMLElement;
 let openMenu: HTMLElement | null = null;
 let trigger: HTMLElement | null = null;
 
-const triggers = (): HTMLElement[] => $$('[data-menu]');
+const triggers = (): HTMLElement[] => $$('[data-menu]').filter((el) => el.checkVisibility());
 
 function close(returnFocus = false): void {
   openMenu?.remove();
@@ -223,14 +224,21 @@ export function initMenus(): void {
   syncActiveApp();
 
   triggers().forEach((button) => {
-    button.addEventListener('click', () => (trigger === button ? close() : open(button)));
+    button.addEventListener('click', (event) => (trigger === button ? close() : open(button, event.detail === 0)));
     button.addEventListener('pointerenter', () => {
       if (openMenu && trigger !== button) open(button);
     });
     button.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        // Stop here, or the document handler below would step past the item this just focused.
         event.preventDefault();
+        event.stopPropagation();
         open(button, true);
+      } else if (!openMenu && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault();
+        event.stopPropagation();
+        const all = triggers();
+        all[(all.indexOf(button) + (event.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length]?.focus();
       }
     });
   });
@@ -248,6 +256,8 @@ export function initMenus(): void {
     switch (event.key) {
       case 'Escape':
         event.preventDefault();
+        return close(true);
+      case 'Tab':
         return close(true);
       case 'ArrowDown':
         event.preventDefault();

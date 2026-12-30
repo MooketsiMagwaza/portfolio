@@ -1444,3 +1444,94 @@
 .about .btn {
   justify-self: start;
 }
+
+/* Fingers: sideways swipes page screenshots, and controls are big enough to hit ---------- */
+.gallery__stage,
+.quicklook__stage {
+  touch-action: pan-y;
+}
+
+@media (pointer: coarse) {
+  .btn {
+    height: 40px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .chip {
+    height: 36px;
+    padding-inline: 14px;
+  }
+
+  .segmented button {
+    min-width: 40px;
+    height: 34px;
+  }
+
+  .pager__btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .quicklook__nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Small round buttons keep their look and get a larger area to touch. */
+  .traffic__btn--close,
+  .quicklook__close {
+    position: relative;
+  }
+
+  .traffic__btn--close::after,
+  .quicklook__close::after {
+    content: '';
+    position: absolute;
+    inset: -16px;
+  }
+
+  .quicklook__close::after {
+    inset: -11px;
+  }
+
+  /* Below 16px, iOS zooms the page when a field takes focus. */
+  input,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Quick Look's stage is its own container, so 100cqw and 100cqh already leave its padding out. */
+.quicklook__stage .frame {
+  --maxw: 100cqw;
+  --maxh: 100cqh;
+}
+
+/* The picture carries the ring, so focus and selection share one shape. */
+.thumb:focus-visible,
+.icon-item:focus-visible {
+  outline: none;
+}
+
+.thumb:focus-visible .thumb__art,
+.icon-item:focus-visible .icon-item__art {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .notification {
+    background: var(--window-bg);
+  }
+}
+
+@media (max-width: 360px) {
+  [data-finder-count] {
+    display: none;
+  }
+
+  .about__hero h2 {
+    font-size: 30px;
+  }
+}

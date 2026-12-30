@@ -1,7 +1,8 @@
 import { apps } from '@/data/apps';
 import { coverMark, coverThumbUrl, projects, type Project } from '@/data/projects';
 import * as actions from './actions';
-import { $$, appIcon, glyph, isTypingTarget, must } from './lib';
+import { $$, appIcon, glyph, isTypingTarget, must, isTouch } from './lib';
+import { closeQuickLook } from './quicklook';
 
 type Group = 'Projects' | 'Apps' | 'Actions';
 
@@ -75,6 +76,7 @@ function buildIndex(): Entry[] {
     { title: 'Toggle dark mode', subtitle: 'Switch between light and dark appearance', keywords: 'theme appearance night light', icon: 'moon', run: actions.toggleTheme, suggested: true },
     { title: 'Copy email address', subtitle: 'Put it on your clipboard', keywords: 'contact mail', icon: 'copy', run: () => void actions.copyEmail() },
     { title: 'Send an email', subtitle: 'Opens your email app', keywords: 'contact hire message', icon: 'mail', run: actions.emailMe },
+    ...(isTouch() ? [] : [{ title: 'Keyboard shortcuts', subtitle: 'Every key this desktop understands', keywords: 'keys arrows help navigate', icon: 'control', run: actions.showShortcuts }]),
     { title: 'Open GitHub profile', subtitle: 'github.com/MooketsiMagwaza', keywords: 'code repos source', icon: 'code', run: actions.openGitHub },
     { title: 'Open CV', subtitle: 'Education, engineering experience, projects, and technical skills', keywords: 'cv resume pdf download hire', icon: 'note', run: actions.openCV },
     { title: 'Credits & inspiration', subtitle: 'Where the desktop idea came from', keywords: 'about loago moremi windows xp thanks', icon: 'note', run: actions.showCredits },
@@ -176,6 +178,7 @@ export const isSpotlightOpen = (): boolean => !root.hidden;
 
 export function openSpotlight(): void {
   if (!root.hidden) return;
+  closeQuickLook();
   previousFocus = document.activeElement as HTMLElement | null;
   root.hidden = false;
   input.value = '';
@@ -205,10 +208,10 @@ export function initSpotlight(): void {
   });
 
   input.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'ArrowDown' || (event.key === 'Tab' && !event.shiftKey)) {
       event.preventDefault();
       choose((selected + 1) % Math.max(1, shown.length));
-    } else if (event.key === 'ArrowUp') {
+    } else if (event.key === 'ArrowUp' || event.key === 'Tab') {
       event.preventDefault();
       choose((selected - 1 + shown.length) % Math.max(1, shown.length));
     } else if (event.key === 'Enter') {
