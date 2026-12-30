@@ -182,8 +182,9 @@ export const projects: Project[] = [
     repository: 'https://github.com/MooketsiMagwaza/tandem',
     featured: true,
     frame: 'bare',
-    theme: { from: '#181410', to: '#402118', glow: '#ff5633' },
+    theme: { from: '#0b1240', to: '#2f4bff', glow: '#93a3ff' },
     shots: [
+      { file: 'cover', alt: 'Tandem in blue on a laptop and a phone: the battery of both, and an agent waiting for an answer', caption: 'A laptop and a phone, each able to see the other (sample data)', w: 1440, h: 900 },
       { file: 'desktop-home', alt: 'Tandem on Linux showing laptop readings and coding sessions', caption: 'Laptop activity and coding sessions', w: 1240, h: 780 },
       { file: 'phone-agents', alt: 'Android view of coding agents and their activity', caption: 'Claude Code and Codex on Android', w: 540, h: 1170 },
       { file: 'desktop-phone', alt: 'Tandem desktop showing a paired phone and its controls', caption: 'Phone controls on the Linux desktop', w: 1240, h: 780 },
@@ -234,9 +235,10 @@ export const projects: Project[] = [
     repository: 'https://github.com/MooketsiMagwaza/tagwise',
     featured: true,
     frame: 'bare',
-    theme: { from: '#1a1033', to: '#5b3fd0', glow: '#c4b5fd' },
+    theme: { from: '#1f1503', to: '#a86a05', glow: '#ffb526' },
     mark: 'Tw',
     shots: [
+      { file: 'cover', alt: 'Tagwise on yellow: its home page on a laptop and the list of assets on a phone', caption: 'One register, on a laptop and a phone (sample workspace)', w: 1440, h: 900 },
       { file: 'home', alt: 'Tagwise’s home page in its sample workspace: what needs attention, a stock-take in progress and recent activity', caption: 'Home: what needs attention (sample workspace)', w: 1420, h: 999 },
       { file: 'register', alt: 'Tagwise’s register: a table of assets with saved views, filters and columns', caption: 'The register, with saved views and filters (sample data)', w: 1420, h: 999 },
       { file: 'asset', alt: 'A Tagwise asset page with its details, who has it, and a QR label ready to print', caption: 'An asset with its QR label (sample data)', w: 1420, h: 999 },
